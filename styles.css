@@ -1,0 +1,24 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: beige;
+}
+
+.calc {
+    height: 800px;
+    width: 400px;
+    background-color: #2E2D2D;
+    border-radius: 30px;
+    margin: 60px auto 0 auto;
+}
+
+button {
+    height: 60px;
+    width: 60px;
+    border-radius: 360px;
+    border: 0;
+    padding: 0;
+    background-color: lightgray;
+}
