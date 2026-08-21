@@ -26,7 +26,11 @@ button {
     background-color: lightgray;
 }
 
-input {
+.field {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-color: white;
     height: 60px;
     width: 300px;
     align-self: center;
@@ -55,4 +59,8 @@ input {
     justify-content: space-between;
     align-items: flex-start;
     margin: 0 30px 30px;
+}
+
+p {
+    margin: 0 8px 0 0;
 }
