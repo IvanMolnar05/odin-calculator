@@ -49,6 +49,12 @@ numberButtons.forEach(button => {
 const operatorButtons = document.querySelectorAll(".op");
 operatorButtons.forEach(button => {
     button.addEventListener("click", (e) => {
+        if (secondOperand) {
+            firstOperand = operate(firstOperand, operator, secondOperand);
+            numberFieldText.textContent = firstOperand;
+            operator = "";
+            secondOperand = "";
+        }
         operator = e.target.textContent;
     })
 })
