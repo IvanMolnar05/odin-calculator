@@ -40,3 +40,10 @@ numberButtons.forEach(button => {
         numberFieldText.textContent = firstOperand;
     })
 })
+
+const operatorButtons = document.querySelectorAll(".op")
+operatorButtons.forEach(button => {
+    button.addEventListener("click", (e) => {
+        operator = e.target.textContent;
+    })
+})
