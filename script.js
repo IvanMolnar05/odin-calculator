@@ -16,34 +16,47 @@ function divide(a, b) {
 
 let firstOperand = "";
 let secondOperand = "";
-let operator;
+let operator = "";
 
 function operate(firstOperand, operator, secondOperand) {
     switch (operator) {
         case "+":
-            return add(firstOperand, secondOperand)
+            return add(Number(firstOperand), Number(secondOperand))
         case "-":
-            return subtract(firstOperand, secondOperand)
+            return subtract(Number(firstOperand), Number(secondOperand))
         case "*":
-            return multiply(firstOperand, secondOperand)
+            return multiply(Number(firstOperand), Number(secondOperand))
         case "/":
-            return divide(firstOperand, secondOperand)
+            return divide(Number(firstOperand), Number(secondOperand))
     }
 }
 
-const numberFieldText = document.querySelector(".field > p")
+const numberFieldText = document.querySelector(".field > p");
 
 const numberButtons = document.querySelectorAll(".num");
 numberButtons.forEach(button => {
     button.addEventListener("click", (e) => {
-        firstOperand += e.target.textContent;
-        numberFieldText.textContent = firstOperand;
+        if (operator === "") {
+            firstOperand += e.target.textContent;
+            numberFieldText.textContent = firstOperand;
+        } else {
+            secondOperand += e.target.textContent;
+            numberFieldText.textContent = secondOperand;
+        }
     })
 })
 
-const operatorButtons = document.querySelectorAll(".op")
+const operatorButtons = document.querySelectorAll(".op");
 operatorButtons.forEach(button => {
     button.addEventListener("click", (e) => {
         operator = e.target.textContent;
     })
+})
+
+const equals = document.querySelector("#equals");
+equals.addEventListener("click", () => {
+    firstOperand = operate(firstOperand, operator, secondOperand);
+    numberFieldText.textContent = firstOperand;
+    operator = "";
+    secondOperand = "";
 })
