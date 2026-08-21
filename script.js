@@ -51,7 +51,7 @@ operatorButtons.forEach(button => {
     button.addEventListener("click", (e) => {
         if (secondOperand) {
             firstOperand = operate(firstOperand, operator, secondOperand);
-            numberFieldText.textContent = firstOperand;
+            numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
             operator = "";
             secondOperand = "";
         }
@@ -62,7 +62,7 @@ operatorButtons.forEach(button => {
 const equals = document.querySelector("#equals");
 equals.addEventListener("click", () => {
     firstOperand = operate(firstOperand, operator, secondOperand);
-    numberFieldText.textContent = firstOperand;
+    numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
     operator = "";
     secondOperand = "";
 })
