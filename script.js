@@ -66,3 +66,13 @@ equals.addEventListener("click", () => {
     operator = "";
     secondOperand = "";
 })
+
+function clear() {
+    firstOperand = ""
+    secondOperand = ""
+    operator = ""
+    numberFieldText.textContent = ""
+}
+
+const clearButton = document.querySelector(".clear");
+clearButton.addEventListener("click", () => clear());
