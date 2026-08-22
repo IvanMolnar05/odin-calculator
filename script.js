@@ -69,6 +69,9 @@ operatorButtons.forEach(button => {
 
 const equals = document.querySelector("#equals");
 equals.addEventListener("click", () => {
+    if (firstOperand == "" || operator == "" || secondOperand == "") {
+        return
+    }
     firstOperand = operate(firstOperand, operator, secondOperand);
     if (firstOperand === "ERROR!") {
         numberFieldText.textContent = firstOperand
