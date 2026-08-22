@@ -56,6 +56,7 @@ operatorButtons.forEach(button => {
             firstOperand = operate(firstOperand, operator, secondOperand);
             if (firstOperand === "ERROR!") {
                 numberFieldText.textContent = firstOperand
+                firstOperand = "";
             } else {
                 numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
             }
@@ -74,6 +75,7 @@ equals.addEventListener("click", () => {
     } else {
         numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
     }
+    firstOperand = "";
     operator = "";
     secondOperand = "";
 })
