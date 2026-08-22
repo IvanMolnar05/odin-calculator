@@ -19,6 +19,10 @@ let secondOperand = "";
 let operator = "";
 
 function operate(firstOperand, operator, secondOperand) {
+    if (firstOperand == "." || secondOperand == ".") {
+        return "ERROR!"
+    }
+
     switch (operator) {
         case "+":
             return add(Number(firstOperand), Number(secondOperand))
