@@ -95,3 +95,20 @@ function clear() {
 
 const clearButton = document.querySelector(".clear");
 clearButton.addEventListener("click", clear);
+
+const decimalButton = document.querySelector(".decimal");
+decimalButton.addEventListener("click", (e) => {
+    if (operator === "") {
+        if (firstOperand.includes(".")) {
+            return
+        }
+        firstOperand += e.target.textContent;
+        numberFieldText.textContent = firstOperand;
+    } else {
+        if (secondOperand.includes(".")) {
+            return
+        }
+        secondOperand += e.target.textContent;
+        numberFieldText.textContent = secondOperand;
+    }
+})
