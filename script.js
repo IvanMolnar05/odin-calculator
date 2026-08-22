@@ -116,3 +116,14 @@ decimalButton.addEventListener("click", (e) => {
         numberFieldText.textContent = secondOperand;
     }
 })
+
+const backspaceButton = document.querySelector(".backspace");
+backspaceButton.addEventListener("click", () => {
+    if (operator === "") {
+        firstOperand = firstOperand.slice(0, -1)
+        numberFieldText.textContent = firstOperand;
+    } else {
+        secondOperand = secondOperand.slice(0, -1)
+        numberFieldText.textContent = secondOperand;
+    }
+})

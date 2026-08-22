@@ -64,3 +64,7 @@ button {
 p {
     margin: 0 8px 0 0;
 }
+
+.backspace {
+    justify-self: right;
+}
