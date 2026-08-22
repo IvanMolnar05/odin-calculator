@@ -63,7 +63,10 @@ operatorButtons.forEach(button => {
             operator = "";
             secondOperand = "";
         }
-        operator = e.target.textContent;
+
+        if (firstOperand) {
+            operator = e.target.textContent;
+        }
     })
 })
 
