@@ -27,6 +27,9 @@ function operate(firstOperand, operator, secondOperand) {
         case "*":
             return multiply(Number(firstOperand), Number(secondOperand))
         case "/":
+            if (secondOperand == 0) {
+                return "ERROR!"
+            }
             return divide(Number(firstOperand), Number(secondOperand))
     }
 }
@@ -51,7 +54,11 @@ operatorButtons.forEach(button => {
     button.addEventListener("click", (e) => {
         if (secondOperand) {
             firstOperand = operate(firstOperand, operator, secondOperand);
-            numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
+            if (firstOperand === "ERROR!") {
+                numberFieldText.textContent = firstOperand
+            } else {
+                numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
+            }
             operator = "";
             secondOperand = "";
         }
@@ -62,7 +69,11 @@ operatorButtons.forEach(button => {
 const equals = document.querySelector("#equals");
 equals.addEventListener("click", () => {
     firstOperand = operate(firstOperand, operator, secondOperand);
-    numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
+    if (firstOperand === "ERROR!") {
+        numberFieldText.textContent = firstOperand
+    } else {
+        numberFieldText.textContent = Math.round(firstOperand * 1000) / 1000;
+    }
     operator = "";
     secondOperand = "";
 })
@@ -75,4 +86,4 @@ function clear() {
 }
 
 const clearButton = document.querySelector(".clear");
-clearButton.addEventListener("click", () => clear());
+clearButton.addEventListener("click", clear);
